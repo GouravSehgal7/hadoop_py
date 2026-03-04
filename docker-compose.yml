@@ -1,0 +1,17 @@
+version: "3"
+
+services:
+  python-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python-client
+    volumes:
+      - .:/app
+    networks:
+      - hadoop-net
+    tty: true
+
+networks:
+  hadoop-net:
+    external: true
